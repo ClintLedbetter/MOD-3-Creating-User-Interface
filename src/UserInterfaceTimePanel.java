@@ -1,4 +1,16 @@
-
+/**
+ * A Java Swing application that displays the current date and time,
+ * allows saving logs to a file, changes background color to a random green hue,
+ * and exits the application.
+ * 
+ * CSC372 - Module 3 Critical Thinking
+ * Creating a User Interface
+ * Clint Ledbetter
+ * 25FD-CSC372-1: Programming II
+ * Colorado State University Global 
+ * Dr. Vanessa Cooper
+ * October 26, 2025
+ */
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
@@ -6,12 +18,14 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Random;
 
+// Main class for the User Interface Time Panel
 public class UserInterfaceTimePanel extends JFrame {
     private static final long serialVersionUID = 1L;
     private JTextArea textArea;
     private JPanel mainPanel;
     private Color initialGreenHue;
-
+    
+// Constructor to set up the UI components
     public UserInterfaceTimePanel() {
         setTitle("Date and Time Tracker");
         setSize(600, 400);
@@ -45,12 +59,14 @@ public class UserInterfaceTimePanel extends JFrame {
         initialGreenHue = generateRandomGreenHue();
 
         // Menu item actions
+        // Action to show current date and time
         showDateTimeItem.addActionListener(e -> {
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             textArea.append("Current Date and Time: " + now.format(formatter) + "\n");
         });
 
+        // Action to save log to file
         saveToFileItem.addActionListener(e -> {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter("log.txt", true))) {
                 writer.write(textArea.getText());
@@ -61,6 +77,7 @@ public class UserInterfaceTimePanel extends JFrame {
             }
         });
 
+        // Action to change background color to the initial green hue
         changeColorItem.addActionListener(e -> {
             getContentPane().setBackground(initialGreenHue);
             textArea.setBackground(initialGreenHue);
@@ -70,12 +87,14 @@ public class UserInterfaceTimePanel extends JFrame {
         exitItem.addActionListener(e -> System.exit(0));
     }
 
+    // Method to generate a random green hue color
     private Color generateRandomGreenHue() {
         Random rand = new Random();
         float hue = 0.25f + rand.nextFloat() * 0.2f;
         return Color.getHSBColor(hue, 0.6f, 0.8f);
     }
 
+    // Method to convert Color to Hex string
     private String colorToHex(Color color) {
         return "#" + Integer.toHexString(color.getRGB()).substring(2).toUpperCase();
     }
